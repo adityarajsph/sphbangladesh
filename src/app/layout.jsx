@@ -62,8 +62,10 @@ export default function RootLayout({ children }) {
           Skip to main content
         </a>
         <LeadModalProvider>
-          <TopBar />
-          <Navbar />
+          <div className="sticky top-0 z-50">
+            <TopBar />
+            <Navbar />
+          </div>
           <main id="main-content">{children}</main>
           <Footer />
           <FloatingCTA />

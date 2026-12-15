@@ -70,7 +70,7 @@ export default function Navbar() {
     <header
       ref={navRef}
       className={cn(
-        'sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-all duration-200',
+        'w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-all duration-200',
         scrolled ? 'py-2 shadow-header' : 'py-3.5'
       )}
     >
