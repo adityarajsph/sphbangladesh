@@ -62,7 +62,7 @@ export default function RootLayout({ children }) {
           Skip to main content
         </a>
         <LeadModalProvider>
-          <div className="sticky top-0 z-[100]">
+          <div className="sticky top-0 z-50">
             <TopBar />
             <Navbar />
           </div>

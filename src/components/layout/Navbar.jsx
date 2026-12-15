@@ -10,6 +10,7 @@ import { SITE_CONFIG } from '@/data/site';
 import { cn } from '@/lib/utils';
 import Button from '@/components/ui/Button';
 import CountryFlag from '@/components/ui/CountryFlag';
+import MobileMenuPortal from '@/components/layout/MobileMenuPortal';
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -254,117 +255,110 @@ export default function Navbar() {
         </button>
       </div>
 
-      {/* Full-screen mobile drawer */}
-      {mobileOpen && (
-        <div
-          className="fixed inset-0 z-[9999] flex flex-col bg-white lg:hidden"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile menu"
-        >
-          <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5">
-            <Link href="/" onClick={() => setMobileOpen(false)}>
-              <Image
-                src="/logo/sph-logo.png"
-                alt="SPH Bangladesh"
-                width={200}
-                height={40}
-                className="h-9 w-auto"
-              />
-            </Link>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(false)}
-              aria-label="Close navigation menu"
-              className="rounded-lg border border-slate-200 p-2 text-slate-700"
-            >
-              <X className="h-5 w-5" aria-hidden="true" />
-            </button>
-          </div>
+      {/* Full-screen mobile menu via portal */}
+      <MobileMenuPortal open={mobileOpen}>
+        <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5">
+          <Link href="/" onClick={() => setMobileOpen(false)}>
+            <Image
+              src="/logo/sph-logo.png"
+              alt="SPH Bangladesh"
+              width={200}
+              height={40}
+              className="h-9 w-auto"
+            />
+          </Link>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(false)}
+            aria-label="Close navigation menu"
+            className="rounded-lg border border-slate-200 p-2 text-slate-700"
+          >
+            <X className="h-5 w-5" aria-hidden="true" />
+          </button>
+        </div>
 
-          <div className="flex-1 overflow-y-auto px-4 py-4">
-            <nav aria-label="Mobile navigation" className="divide-y divide-slate-100">
-              {NAV_ITEMS.map((item) => {
-                const hasChildren = Boolean(item.children?.length);
-                const isExpanded = mobileExpanded === item.label;
+        <div className="flex-1 overflow-y-auto px-4 py-4">
+          <nav aria-label="Mobile navigation" className="divide-y divide-slate-100">
+            {NAV_ITEMS.map((item) => {
+              const hasChildren = Boolean(item.children?.length);
+              const isExpanded = mobileExpanded === item.label;
 
-                if (!hasChildren) {
-                  return (
-                    <Link
-                      key={item.label}
-                      href={item.href}
-                      onClick={() => setMobileOpen(false)}
-                      className="block py-3.5 text-base font-semibold text-slate-900"
-                    >
-                      {item.label}
-                    </Link>
-                  );
-                }
-
+              if (!hasChildren) {
                 return (
-                  <div key={item.label} className="py-1">
-                    <button
-                      type="button"
-                      aria-expanded={isExpanded}
-                      onClick={() => setMobileExpanded(isExpanded ? null : item.label)}
-                      className="flex w-full items-center justify-between py-3 text-left text-base font-semibold text-slate-900"
-                    >
-                      <span>{item.label}</span>
-                      <ChevronDown
-                        className={cn(
-                          'h-5 w-5 text-slate-500 transition-transform',
-                          isExpanded && 'rotate-180'
-                        )}
-                        aria-hidden="true"
-                      />
-                    </button>
-                    {isExpanded && (
-                      <div className="mb-3 space-y-1 pl-3">
-                        {item.children.map((child) => (
-                          <Link
-                            key={child.href}
-                            href={child.href}
-                            onClick={() => setMobileOpen(false)}
-                            className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
-                          >
-                            {child.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setMobileOpen(false)}
+                    className="block py-3.5 text-base font-semibold text-slate-900"
+                  >
+                    {item.label}
+                  </Link>
                 );
-              })}
-            </nav>
+              }
 
-            <div className="mt-6 space-y-3 border-t border-slate-200 pt-5">
-              <Button href="/apply" className="w-full" onClick={() => setMobileOpen(false)}>
-                Apply Now
-              </Button>
-              <div className="grid grid-cols-2 gap-2.5">
-                <a
-                  href={SITE_CONFIG.crmLinks.studentLogin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 px-4 py-2.5 text-xs font-semibold text-slate-800"
-                >
-                  <span>Student Login</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-                <a
-                  href={SITE_CONFIG.crmLinks.adminLogin}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 px-4 py-2.5 text-xs font-semibold text-slate-800"
-                >
-                  <span>Admin Login</span>
-                  <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
-                </a>
-              </div>
+              return (
+                <div key={item.label} className="py-1">
+                  <button
+                    type="button"
+                    aria-expanded={isExpanded}
+                    onClick={() => setMobileExpanded(isExpanded ? null : item.label)}
+                    className="flex w-full items-center justify-between py-3 text-left text-base font-semibold text-slate-900"
+                  >
+                    <span>{item.label}</span>
+                    <ChevronDown
+                      className={cn(
+                        'h-5 w-5 text-slate-500 transition-transform',
+                        isExpanded && 'rotate-180'
+                      )}
+                      aria-hidden="true"
+                    />
+                  </button>
+                  {isExpanded && (
+                    <div className="mb-3 space-y-1 pl-3">
+                      {item.children.map((child) => (
+                        <Link
+                          key={child.href}
+                          href={child.href}
+                          onClick={() => setMobileOpen(false)}
+                          className="block rounded-lg px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+                        >
+                          {child.label}
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </nav>
+
+          <div className="mt-6 space-y-3 border-t border-slate-200 pt-5">
+            <Button href="/apply" className="w-full" onClick={() => setMobileOpen(false)}>
+              Apply Now
+            </Button>
+            <div className="grid grid-cols-2 gap-2.5">
+              <a
+                href={SITE_CONFIG.crmLinks.studentLogin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 px-4 py-2.5 text-xs font-semibold text-slate-800"
+              >
+                <span>Student Login</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
+              <a
+                href={SITE_CONFIG.crmLinks.adminLogin}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-300 px-4 py-2.5 text-xs font-semibold text-slate-800"
+              >
+                <span>Admin Login</span>
+                <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
+              </a>
             </div>
           </div>
         </div>
-      )}
+      </MobileMenuPortal>
     </header>
   );
 }

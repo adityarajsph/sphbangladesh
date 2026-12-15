@@ -18,7 +18,7 @@ export default function FloatingCTA() {
   }, []);
 
   return (
-    <div className="fixed bottom-4 right-4 z-30 flex flex-col items-end gap-2.5 sm:bottom-6 sm:right-6">
+    <div className="fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2.5 sm:bottom-6 sm:right-6">
       {showTop && (
         <button
           type="button"
