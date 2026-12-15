@@ -257,7 +257,7 @@ export default function Navbar() {
       {/* Full-screen mobile drawer */}
       {mobileOpen && (
         <div
-          className="fixed inset-0 z-50 flex flex-col bg-white lg:hidden"
+          className="fixed inset-0 z-[9999] flex flex-col bg-white lg:hidden"
           role="dialog"
           aria-modal="true"
           aria-label="Mobile menu"
