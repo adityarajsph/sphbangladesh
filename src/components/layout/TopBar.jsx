@@ -16,7 +16,7 @@ export default function TopBar() {
   const { openLeadModal } = useLeadModal();
 
   return (
-    <div className="bg-navy-950 text-xs text-slate-300">
+    <div className="relative z-40 bg-navy-950 text-xs text-slate-300">
       <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 py-2 sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-4">
           <a

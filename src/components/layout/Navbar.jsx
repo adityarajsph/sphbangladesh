@@ -70,7 +70,7 @@ export default function Navbar() {
     <header
       ref={navRef}
       className={cn(
-        'sticky top-0 z-40 border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-all duration-200',
+        'sticky top-0 z-50 w-full border-b border-slate-200/80 bg-white/95 backdrop-blur-md transition-all duration-200',
         scrolled ? 'py-2 shadow-header' : 'py-3.5'
       )}
     >
@@ -248,7 +248,7 @@ export default function Navbar() {
           onClick={() => setMobileOpen(true)}
           aria-label="Open navigation menu"
           aria-expanded={mobileOpen}
-          className="inline-flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-800 hover:bg-slate-50 lg:hidden"
+          className="flex items-center justify-center rounded-lg border border-slate-200 p-2 text-slate-800 hover:bg-slate-50 lg:hidden"
         >
           <Menu className="h-6 w-6" aria-hidden="true" />
         </button>
